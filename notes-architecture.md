@@ -20,13 +20,55 @@ L'application actuelle fonctionne au premier abord, mais le code présente plusi
 
 * **Lisibilité et travail en équipe :** L'absence de composants découpés rend la relecture et les tests particulièrement difficiles.
 
-## 3. Plan de refactorisation proposé
+## 3. Nouvelle architecture (Étape 2)
 
-1. **Création d'une structure de dossiers claire :**
-   * `src/components/` : Éléments d'interface réutilisables (tableaux, cartes, boutons).
-   * `src/pages/` : Vues principales de l'application (Dashboard et Détail pays).
-   * `src/services/` ou `src/data/` : Isolation des données mockées et des fonctions d'accès.
+### Arborescence
 
-2. **Découpage atomique des composants :** Extraire les blocs du fichier `App` vers des composants modulaires recevant leurs données via des props.
+```
+src/
+  ├── models/
+  │     └── olympics.ts            -> interfaces Country, Participation, IndicatorItem
+  ├── hooks/
+  │     └── useOlympicsData.ts     -> données mockées + calculs + accès par id
+  ├── components/                  -> composants "dumb" (affichage uniquement)
+  │     ├── IndicatorCard.tsx      -> carte indicateur réutilisable
+  │     ├── MedalChart.tsx         -> camembert des médailles (page d'accueil)
+  │     └── MedalLineChart.tsx     -> courbe des médailles (page pays)
+  ├── pages/                       -> composants "smart" (récupèrent les données)
+  │     ├── HomePage.tsx           -> page d'accueil
+  │     └── CountryDetailPage.tsx  -> page détail d'un pays
+  ├── App.tsx                      -> routes uniquement
+  ├── main.tsx
+  └── index.css                    -> CSS classique
+```
 
-3. **Mise en place du routage :** Intégrer React Router pour gérer l'affichage dynamique de la page détail via l'identifiant du pays dans l'URL.
+### Rôle de chaque dossier
+
+* `models/` : les interfaces TypeScript qui décrivent les données. Elles remplacent tous les `any`.
+* `hooks/` : **tous les accès aux données passent par ici**. Le hook `useOlympicsData` fournit la liste des pays, un état `loading` et la fonction `getCountryById`. Les calculs (total médailles, total athlètes, nombre d'éditions) sont aussi ici, en dehors du JSX.
+* `components/` : composants **dumb**. Ils reçoivent leurs données en props et ne font que de l'affichage.
+* `pages/` : composants **smart**. Ils appellent le hook, préparent les données et assemblent les composants.
+
+### Patterns choisis
+
+* **Custom Hook** pour la logique et les données (séparation component / hook).
+* **Smart / Dumb components** pour séparer la logique de l'affichage.
+* **Un composant par fichier**, nommé comme le fichier.
+* **Composant réutilisable** `IndicatorCard` affiché avec `.map()` au lieu de cartes dupliquées.
+* **Routage par identifiant unique** : `/country/:id`, on retrouve toujours un pays avec son `id`.
+
+### Intégration future d'un back-end
+
+Aujourd'hui, les données sont mockées dans le hook. Le jour où une API REST est disponible, seul l'intérieur de `useOlympicsData` change (un `fetch` à la place des données en dur). Les pages et les composants n'ont pas besoin d'être modifiés, car ils passent toujours par le hook.
+
+## 4. Refactorisation réalisée (Étape 3)
+
+* Découpage de `App.tsx` : il ne contient plus que les routes `/` et `/country/:id`.
+* Création des interfaces dans `models/olympics.ts` : plus aucun `any`.
+* Données et calculs déplacés dans `hooks/useOlympicsData.ts`, avec un état `loading` dédié.
+* Création de `IndicatorCard`, `MedalChart` et `MedalLineChart` dans `components/`.
+* Création de `HomePage` et `CountryDetailPage` dans `pages/`.
+* Gestion du cas "pays introuvable" sur la page détail.
+* Suppression des `console.log` et du code inutilisé.
+* Passage de Tailwind au CSS classique dans `index.css`.
+* Vérification avec `npx tsc --noEmit` : aucune erreur.
