@@ -1,3 +1,4 @@
+// Une participation d'un pays à une édition des Jeux Olympiques
 export interface Participation {
   id: number
   year: number
@@ -6,13 +7,15 @@ export interface Participation {
   athleteCount: number
 }
 
-export interface Country {
+// Un pays et toutes ses participations
+export interface Olympic {
   id: number
-  name: string
+  country: string
   participations: Participation[]
 }
 
-export interface IndicatorItem {
+// Un indicateur affiché en haut de page (un libellé + une valeur)
+export interface Indicator {
   id: string
   label: string
   value: number | string

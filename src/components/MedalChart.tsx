@@ -9,33 +9,28 @@ import {
   type ActiveElement,
 } from 'chart.js'
 import { Pie } from 'react-chartjs-2'
-import type { Country } from '../models/olympics'
-import { getTotalMedals } from '../hooks/useOlympicsData'
+import type { Olympic } from '../models/olympics'
+import { getTotalMedals } from '../hooks/useData'
+import { PIE_COLORS, AXIS_COLOR } from '../constants/chartColors'
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
 interface MedalChartProps {
-  countries: Country[]
+  olympics: Olympic[]
   onSelectCountry: (countryId: number) => void
 }
 
-const COLORS = [
-  'rgba(255, 99, 132, 0.75)',
-  'rgba(54, 162, 235, 0.75)',
-  'rgba(255, 206, 86, 0.75)',
-  'rgba(75, 192, 192, 0.75)',
-  'rgba(153, 102, 255, 0.75)',
-]
-
-export const MedalChart: FC<MedalChartProps> = ({ countries, onSelectCountry }) => {
+// Camembert : total des médailles par pays
+export const MedalChart: FC<MedalChartProps> = ({ olympics, onSelectCountry }) => {
   const data = {
-    labels: countries.map((c) => c.name),
+    labels: olympics.map((o) => o.country),
     datasets: [
       {
-        label: 'Total des medailles',
-        data: countries.map((c) => getTotalMedals(c)),
-        backgroundColor: COLORS,
-        borderWidth: 1,
+        label: 'Total des médailles',
+        data: olympics.map((o) => getTotalMedals(o)),
+        backgroundColor: PIE_COLORS,
+        borderColor: '#ffffff',
+        borderWidth: 2,
       },
     ],
   }
@@ -45,16 +40,22 @@ export const MedalChart: FC<MedalChartProps> = ({ countries, onSelectCountry }) 
     maintainAspectRatio: false,
     onClick: (_event: ChartEvent, elements: ActiveElement[]) => {
       if (elements.length === 0) return
-      const chosen = countries[elements[0].index]
+      const chosen = olympics[elements[0].index]
       if (chosen) onSelectCountry(chosen.id)
     },
     plugins: {
-      legend: {
-        position: 'bottom',
-        labels: { color: '#f9fafb' },
-      },
+      legend: { position: 'bottom', labels: { color: AXIS_COLOR } },
     },
   }
 
-  return <div className="chart-box"><Pie data={data} options={options} /></div>
+  // Description texte du graphique pour les lecteurs d'écran
+  const description =
+    'Camembert du nombre total de médailles par pays : ' +
+    olympics.map((o) => `${o.country} ${getTotalMedals(o)}`).join(', ')
+
+  return (
+    <div className="chart-box">
+      <Pie data={data} options={options} role="img" aria-label={description} />
+    </div>
+  )
 }

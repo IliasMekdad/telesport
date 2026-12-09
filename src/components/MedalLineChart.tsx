@@ -11,6 +11,7 @@ import {
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
 import type { Participation } from '../models/olympics'
+import { LINE_COLOR, AXIS_COLOR } from '../constants/chartColors'
 
 ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, Tooltip, Legend)
 
@@ -18,15 +19,19 @@ interface MedalLineChartProps {
   participations: Participation[]
 }
 
+// Courbe : médailles du pays à chaque édition des JO
 export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
+  // Copie triée par année, de la plus ancienne à la plus récente
+  const sorted = [...participations].sort((a, b) => a.year - b.year)
+
   const data = {
-    labels: participations.map((p) => p.year.toString()),
+    labels: sorted.map((p) => p.year.toString()),
     datasets: [
       {
         label: 'Nombre de médailles',
-        data: participations.map((p) => p.medalsCount),
-        borderColor: 'rgb(75, 192, 192)',
-        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        data: sorted.map((p) => p.medalsCount),
+        borderColor: LINE_COLOR,
+        backgroundColor: LINE_COLOR,
         tension: 0.3,
       },
     ],
@@ -36,17 +41,22 @@ export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'top', labels: { color: '#f9fafb' } },
+      legend: { display: false },
     },
     scales: {
-      x: { ticks: { color: '#f9fafb' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
-      y: { ticks: { color: '#f9fafb' }, grid: { color: 'rgba(255, 255, 255, 0.1)' } },
+      x: { title: { display: true, text: 'Années', color: AXIS_COLOR }, ticks: { color: AXIS_COLOR } },
+      y: { title: { display: true, text: 'Médailles', color: AXIS_COLOR }, ticks: { color: AXIS_COLOR } },
     },
   }
 
+  // Description texte du graphique pour les lecteurs d'écran
+  const description =
+    'Courbe du nombre de médailles par édition : ' +
+    sorted.map((p) => `${p.year} ${p.medalsCount}`).join(', ')
+
   return (
     <div className="chart-box">
-      <Line data={data} options={options} />
+      <Line data={data} options={options} role="img" aria-label={description} />
     </div>
   )
 }

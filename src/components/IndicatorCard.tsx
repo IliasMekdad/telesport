@@ -1,15 +1,16 @@
 import type { FC } from 'react'
-import type { IndicatorItem } from '../models/olympics'
+import type { Indicator } from '../models/olympics'
 
 interface IndicatorCardProps {
-  indicator: IndicatorItem
+  indicator: Indicator
 }
 
+// Une carte : un libellé et une valeur
 export const IndicatorCard: FC<IndicatorCardProps> = ({ indicator }) => {
   return (
-    <div className="indicator-card">
-      <h3 className="indicator-label">{indicator.label}</h3>
-      <p className="indicator-value">{indicator.value}</p>
-    </div>
+    <li className="indicator-card">
+      <span className="indicator-label">{indicator.label}</span>
+      <span className="indicator-value">{indicator.value}</span>
+    </li>
   )
 }

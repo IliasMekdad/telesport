@@ -1,52 +1,45 @@
 import type { FC } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import type { IndicatorItem } from '../models/olympics'
-import { useOlympicsData, getTotalMedals, getTotalAthletes } from '../hooks/useOlympicsData'
-import { IndicatorCard } from '../components/IndicatorCard'
+import { useParams } from 'react-router-dom'
+import type { Indicator } from '../models/olympics'
+import { useData, getTotalMedals, getTotalAthletes } from '../hooks/useData'
+import { HeaderComponent } from '../components/HeaderComponent'
 import { MedalLineChart } from '../components/MedalLineChart'
+import { BackButton } from '../components/BackButton'
+import { Loader } from '../components/Loader'
+import { StatusMessage } from '../components/StatusMessage'
 
+// Page détail d'un pays (smart) : lit l'id dans l'URL et retrouve le pays
 export const CountryDetailPage: FC = () => {
   const { id } = useParams()
-  const { loading, getCountryById } = useOlympicsData()
+  const { loading, error, getOlympicById } = useData()
 
-  if (loading) {
-    return <p className="message">Chargement...</p>
+  if (loading) return <Loader />
+  if (error) return <StatusMessage message={error} showBackButton />
+
+  // L'id de l'URL est du texte -> on le transforme en nombre
+  const olympic = getOlympicById(Number(id))
+
+  if (!olympic) {
+    return <StatusMessage message="Ce pays n'existe pas." showBackButton />
+  }
+  if (olympic.participations.length === 0) {
+    return <StatusMessage message="Aucune donnée" showBackButton />
   }
 
-  // L'id de l'URL est une chaîne -> on le convertit en nombre
-  const country = getCountryById(Number(id))
-
-  if (!country) {
-    return (
-      <main className="page">
-        <p className="message">Pays introuvable.</p>
-        <Link to="/" className="back-link">← Retour à l'accueil</Link>
-      </main>
-    )
-  }
-
-  const indicators: IndicatorItem[] = [
-    { id: 'participations', label: 'Participations', value: country.participations.length },
-    { id: 'medals', label: 'Total médailles', value: getTotalMedals(country) },
-    { id: 'athletes', label: 'Total athlètes', value: getTotalAthletes(country) },
+  const indicators: Indicator[] = [
+    { id: 'participations', label: 'Nombre de participations', value: olympic.participations.length },
+    { id: 'medals', label: 'Total des médailles', value: getTotalMedals(olympic) },
+    { id: 'athletes', label: 'Total des athlètes', value: getTotalAthletes(olympic) },
   ]
 
   return (
     <main className="page">
-      <Link to="/" className="back-link">← Retour à l'accueil</Link>
-      <h1 className="page-title">{country.name}</h1>
+      <BackButton />
+      <HeaderComponent title={olympic.country} indicators={indicators} />
 
-      <section className="indicators">
-        {indicators.map((indicator) => (
-          <IndicatorCard key={indicator.id} indicator={indicator} />
-        ))}
+      <section className="chart-card">
+        <MedalLineChart participations={olympic.participations} />
       </section>
-
-      <section className="chart-section">
-        <MedalLineChart participations={country.participations} />
-      </section>
-
-      <p className="hint">Données des 5 dernières éditions des Jeux Olympiques</p>
     </main>
   )
 }

@@ -1,5 +1,6 @@
 @import '@fontsource-variable/inter';
 
+/* ===== Base ===== */
 * {
   box-sizing: border-box;
 }
@@ -10,104 +11,188 @@ html {
 
 body {
   margin: 0;
-  background-color: #111827;
-  color: #f9fafb;
+  background-color: #ffffff;
+  color: #333333;
 }
 
-/* Mise en page commune aux pages */
+/* Focus bien visible au clavier (accessibilité) */
+a:focus-visible,
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #04838f;
+  outline-offset: 3px;
+}
+
+/* ===== Mise en page ===== */
 .page {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 32px;
 }
 
-.page-title {
-  font-size: 2.25rem;
-  font-weight: 700;
-  margin: 0 0 24px;
-}
-
-.intro {
-  font-size: 1.1rem;
-  margin-bottom: 32px;
-}
-
-.message {
-  text-align: center;
-  padding: 32px;
-}
-
-.hint {
-  font-size: 0.875rem;
-  color: #9ca3af;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 16px;
-  color: #60a5fa;
-  text-decoration: none;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-/* Cartes indicateurs */
-.indicators {
+/* ===== En-tête : titre + indicateurs ===== */
+.page-header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  align-items: center;
   margin-bottom: 24px;
 }
 
-.indicator-card {
-  flex: 1;
-  min-width: 200px;
-  background-color: #1f2937;
-  border-radius: 8px;
-  padding: 24px;
+.page-title {
+  margin: 0 0 20px;
+  padding: 8px 24px;
+  border-radius: 6px;
+  background-color: #04838f;
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 500;
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.indicators {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indicator-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+  padding: 10px 20px;
+  border: 2px solid #04838f;
+  border-radius: 8px;
 }
 
 .indicator-label {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 8px;
+  color: #666666;
 }
 
 .indicator-value {
-  font-size: 2.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #60a5fa;
-  margin: 0;
+  color: #000000;
 }
 
-/* Graphiques */
-.chart-section {
-  background-color: #1f2937;
-  border-radius: 8px;
-  padding: 32px;
-  margin-bottom: 16px;
+.intro {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* ===== Graphiques ===== */
+.chart-card {
+  padding: 16px;
 }
 
 .chart-box {
   position: relative;
-  height: 400px;
+  height: 450px;
 }
 
-/* Petits écrans */
-@media (max-width: 600px) {
+/* ===== Liste des pays (accueil) ===== */
+.country-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.country-list a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #04838f;
+  border-radius: 6px;
+  color: #04838f;
+  text-decoration: none;
+}
+
+.country-list a:hover {
+  background-color: #04838f;
+  color: #ffffff;
+}
+
+/* ===== Bouton retour ===== */
+.back-button {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: #04838f;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.back-button:hover {
+  background-color: #036a74;
+}
+
+/* ===== Chargement / messages ===== */
+.loader,
+.status-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 16px;
+  text-align: center;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #d9d9d9;
+  border-top-color: #04838f;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Responsive ===== */
+
+/* Tablette (768px à 1199px) : graphique pleine largeur */
+@media (max-width: 1199px) {
+  .page {
+    padding: 24px;
+  }
+
+  .chart-box {
+    height: 400px;
+  }
+}
+
+/* Mobile (767px et moins) : tout en colonne */
+@media (max-width: 767px) {
   .page {
     padding: 16px;
   }
 
   .page-title {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
+  }
+
+  .indicators {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .indicator-card {
+    min-width: 0;
+    width: 100%;
   }
 
   .chart-box {
-    height: 300px;
+    height: 320px;
   }
 }
