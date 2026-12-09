@@ -5,7 +5,7 @@ export const Loader: FC = () => {
   return (
     <div className="loader" role="status" aria-live="polite">
       <span className="spinner" aria-hidden="true"></span>
-      <p>Loading data...</p>
+      <p>Chargement des données...</p>
     </div>
   )
 }

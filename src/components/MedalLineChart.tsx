@@ -27,7 +27,7 @@ export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
     labels: sorted.map((p) => p.year.toString()),
     datasets: [
       {
-        label: 'Medals',
+        label: 'Médailles',
         data: sorted.map((p) => p.medalsCount),
         borderColor: LINE_COLOR,
         backgroundColor: LINE_COLOR,
@@ -56,7 +56,7 @@ export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
 
   // Description texte du graphique pour les lecteurs d'écran
   const description =
-    'Line chart of medals per edition: ' +
+    'Courbe du nombre de médailles par édition : ' +
     sorted.map((p) => `${p.year} ${p.medalsCount}`).join(', ')
 
   return (

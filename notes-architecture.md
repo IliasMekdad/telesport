@@ -46,8 +46,8 @@ Back-end : aujourd'hui les données sont simulées dans le hook. Avec une vraie 
 * Le hook s'appelle maintenant `useData` (`src/hooks/useData.ts`), comme demandé dans les spécifications.
 * Il contient le tableau des pays, un état `loading` et un état `error`.
 * Les pages `DashboardPage` et `CountryDetailPage` l'importent. Aucun tableau n'est écrit en dur dans les composants.
-* Ajout des écrans de chargement (`Loader`), « No data » et erreur (`StatusMessage` + bouton retour).
-* Interface alignée sur les maquettes : composant réutilisable `HeaderComponent`, textes en anglais, couleurs, noms des pays autour du camembert, responsive.
+* Ajout des écrans de chargement (`Loader`), « Aucune donnée » et erreur (`StatusMessage` + bouton retour).
+* Interface alignée sur les maquettes : composant réutilisable `HeaderComponent`, couleurs, noms des pays autour du camembert, responsive.
 
 ## 6. Documentation (Étape 5)
 

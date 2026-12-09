@@ -14,20 +14,20 @@ export const DashboardPage: FC = () => {
 
   if (loading) return <Loader />
   if (error) return <StatusMessage message={error} />
-  if (olympics.length === 0) return <StatusMessage message="No data" />
+  if (olympics.length === 0) return <StatusMessage message="Aucune donnée" />
 
   const indicators: Indicator[] = [
-    { id: 'editions', label: 'Number of JOs', value: getEditionsCount(olympics) },
-    { id: 'countries', label: 'Number of countries', value: olympics.length },
+    { id: 'editions', label: 'Nombre de JOs', value: getEditionsCount(olympics) },
+    { id: 'countries', label: 'Nombre de pays', value: olympics.length },
   ]
 
   return (
     <main className="page">
-      <HeaderComponent title="Medals per Country" indicators={indicators} />
+      <HeaderComponent title="Médailles par pays" indicators={indicators} />
 
       <p className="intro">
-        Discover how each country performed at the Olympic Games.
-        Click on a country to see its details.
+        Découvrez les performances des pays aux Jeux Olympiques.
+        Cliquez sur un pays pour voir ses détails.
       </p>
 
       <section className="chart-card">
@@ -38,7 +38,7 @@ export const DashboardPage: FC = () => {
       </section>
 
       {/* Liens vers chaque pays : utiles au clavier et sur mobile */}
-      <nav className="country-list" aria-label="Countries list">
+      <nav className="country-list" aria-label="Liste des pays">
         <ul>
           {olympics.map((o) => (
             <li key={o.id}>

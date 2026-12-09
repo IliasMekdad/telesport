@@ -26,7 +26,7 @@ export const MedalChart: FC<MedalChartProps> = ({ olympics, onSelectCountry }) =
     labels: olympics.map((o) => o.country),
     datasets: [
       {
-        label: 'Total medals',
+        label: 'Total des médailles',
         data: olympics.map((o) => getTotalMedals(o)),
         backgroundColor: PIE_COLORS,
         borderColor: '#ffffff',
@@ -62,7 +62,7 @@ export const MedalChart: FC<MedalChartProps> = ({ olympics, onSelectCountry }) =
 
   // Description texte du graphique pour les lecteurs d'écran
   const description =
-    'Pie chart of total medals per country: ' +
+    'Camembert du nombre total de médailles par pays : ' +
     olympics.map((o) => `${o.country} ${getTotalMedals(o)}`).join(', ')
 
   return (

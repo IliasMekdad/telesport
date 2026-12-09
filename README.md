@@ -55,7 +55,6 @@ Le détail de l'architecture est expliqué dans [ARCHITECTURE.md](./ARCHITECTURE
 * **Navigation par identifiant unique** : `/country/:id`.
 * **CSS classique** (Tailwind retiré) et design responsive (ordinateur, tablette, mobile).
 * **TypeScript strict** sans `any`.
-* **Interface en anglais**, comme les maquettes.
 
 ## Stack
 

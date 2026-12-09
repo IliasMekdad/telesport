@@ -74,7 +74,7 @@ Le fichier contient aussi les calculs, sortis de l'affichage : `getTotalMedals`,
 ## 5. États de l'interface
 
 * **Chargement** : `Loader` (spinner) tant que `loading` vaut `true`.
-* **Vide** : `StatusMessage` avec « No data » (aucune donnée).
+* **Vide** : `StatusMessage` avec « Aucune donnée ».
 * **Erreur / id invalide** : `StatusMessage` avec un message clair et un bouton retour.
 
 ## 6. Préparation à un back-end / API
@@ -89,5 +89,4 @@ Pour brancher une vraie API REST, il suffira de remplacer le contenu de `fetchOl
 * **Un composant par fichier**, fichiers courts (moins de 300 lignes).
 * **CSS classique** dans `index.css`, avec 3 tailles d'écran : ordinateur (≥ 1200px), tablette (768–1199px) et mobile (≤ 767px).
 * **Accessibilité de base** : focus visible, `aria-label` sur le bouton retour et les graphiques, liens clavier vers chaque pays.
-* **Interface en anglais**, comme les maquettes (« Medals per Country », « Number of JOs »…).
 * **Noms des pays autour du camembert** avec un petit plugin Chart.js (`utils/pieLabelsPlugin.ts`), comme sur la maquette.
