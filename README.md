@@ -39,6 +39,7 @@ src/
   ├── models/      -> interfaces TypeScript
   ├── hooks/       -> hook useData (données + chargement)
   ├── constants/   -> constantes (couleurs des graphiques)
+  ├── utils/       -> plugin pour écrire les noms autour du camembert
   ├── components/  -> composants d'affichage réutilisables
   ├── pages/       -> pages DashboardPage et CountryDetailPage
   ├── App.tsx      -> routes
@@ -54,6 +55,7 @@ Le détail de l'architecture est expliqué dans [ARCHITECTURE.md](./ARCHITECTURE
 * **Navigation par identifiant unique** : `/country/:id`.
 * **CSS classique** (Tailwind retiré) et design responsive (ordinateur, tablette, mobile).
 * **TypeScript strict** sans `any`.
+* **Interface en anglais**, comme les maquettes.
 
 ## Stack
 

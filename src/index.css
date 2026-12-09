@@ -192,6 +192,10 @@ canvas:focus-visible {
     width: 100%;
   }
 
+  .chart-card {
+    padding: 0;
+  }
+
   .chart-box {
     height: 320px;
   }

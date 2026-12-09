@@ -6,14 +6,13 @@ import {
   LineElement,
   PointElement,
   Tooltip,
-  Legend,
   type ChartOptions,
 } from 'chart.js'
 import { Line } from 'react-chartjs-2'
 import type { Participation } from '../models/olympics'
-import { LINE_COLOR, AXIS_COLOR } from '../constants/chartColors'
+import { LINE_COLOR, AXIS_COLOR, TOOLTIP_COLOR } from '../constants/chartColors'
 
-ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, Tooltip, Legend)
+ChartJS.register(CategoryScale, LinearScale, LineElement, PointElement, Tooltip)
 
 interface MedalLineChartProps {
   participations: Participation[]
@@ -28,11 +27,11 @@ export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
     labels: sorted.map((p) => p.year.toString()),
     datasets: [
       {
-        label: 'Nombre de médailles',
+        label: 'Medals',
         data: sorted.map((p) => p.medalsCount),
         borderColor: LINE_COLOR,
         backgroundColor: LINE_COLOR,
-        tension: 0.3,
+        borderWidth: 2,
       },
     ],
   }
@@ -41,17 +40,23 @@ export const MedalLineChart: FC<MedalLineChartProps> = ({ participations }) => {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { display: false },
+      tooltip: { backgroundColor: TOOLTIP_COLOR, displayColors: false },
     },
     scales: {
-      x: { title: { display: true, text: 'Années', color: AXIS_COLOR }, ticks: { color: AXIS_COLOR } },
-      y: { title: { display: true, text: 'Médailles', color: AXIS_COLOR }, ticks: { color: AXIS_COLOR } },
+      x: {
+        title: { display: true, text: 'Dates', color: AXIS_COLOR, font: { size: 20 } },
+        ticks: { color: AXIS_COLOR },
+      },
+      y: {
+        ticks: { color: AXIS_COLOR },
+        grid: { display: false },
+      },
     },
   }
 
   // Description texte du graphique pour les lecteurs d'écran
   const description =
-    'Courbe du nombre de médailles par édition : ' +
+    'Line chart of medals per edition: ' +
     sorted.map((p) => `${p.year} ${p.medalsCount}`).join(', ')
 
   return (

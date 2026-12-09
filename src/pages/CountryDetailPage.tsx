@@ -20,16 +20,16 @@ export const CountryDetailPage: FC = () => {
   const olympic = getOlympicById(Number(id))
 
   if (!olympic) {
-    return <StatusMessage message="Ce pays n'existe pas." showBackButton />
+    return <StatusMessage message="This country does not exist." showBackButton />
   }
   if (olympic.participations.length === 0) {
-    return <StatusMessage message="Aucune donnée" showBackButton />
+    return <StatusMessage message="No data" showBackButton />
   }
 
   const indicators: Indicator[] = [
-    { id: 'participations', label: 'Nombre de participations', value: olympic.participations.length },
-    { id: 'medals', label: 'Total des médailles', value: getTotalMedals(olympic) },
-    { id: 'athletes', label: 'Total des athlètes', value: getTotalAthletes(olympic) },
+    { id: 'participations', label: 'Number of entries', value: olympic.participations.length },
+    { id: 'medals', label: 'Total number medals', value: getTotalMedals(olympic) },
+    { id: 'athletes', label: 'Total number of athletes', value: getTotalAthletes(olympic) },
   ]
 
   return (

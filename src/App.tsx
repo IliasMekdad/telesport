@@ -10,7 +10,7 @@ export const App: FC = () => {
       <Routes>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/country/:id" element={<CountryDetailPage />} />
-        <Route path="*" element={<StatusMessage message="Page introuvable." showBackButton />} />
+        <Route path="*" element={<StatusMessage message="Page not found." showBackButton />} />
       </Routes>
     </BrowserRouter>
   )
