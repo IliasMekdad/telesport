@@ -24,7 +24,8 @@ src/
   │     └── StatusMessage.tsx     -> message "Aucune donnée" / erreur
   ├── pages/                      -> composants "smart" (pages conteneurs)
   │     ├── DashboardPage.tsx     -> page d'accueil
-  │     └── CountryDetailPage.tsx -> page détail d'un pays
+  │     ├── CountryDetailPage.tsx -> page détail d'un pays
+  │     └── NotFoundPage.tsx      -> page d'erreur 404
   ├── App.tsx                     -> routes
   ├── main.tsx                    -> point d'entrée React
   └── index.css                   -> styles (CSS classique + responsive)
@@ -36,7 +37,7 @@ src/
 | -------------- | ------------------- | ---------------------------------------------- |
 | `/`            | `DashboardPage`     | Vue d'ensemble : indicateurs + camembert        |
 | `/country/:id` | `CountryDetailPage` | Détail d'un pays : indicateurs + courbe         |
-| `*`            | `StatusMessage`     | Page introuvable + bouton retour               |
+| `*`            | `NotFoundPage`      | Page 404 + bouton retour                       |
 
 Un pays est toujours retrouvé grâce à son **identifiant unique** (`id`), jamais grâce à son nom.
 
@@ -47,7 +48,7 @@ Un pays est toujours retrouvé grâce à son **identifiant unique** (`id`), jama
 Ils récupèrent les données avec le hook `useData`, préparent les indicateurs et assemblent les composants d'affichage.
 
 * **DashboardPage** : affiche le `HeaderComponent` (nombre de JOs, nombre de pays), le camembert et des liens vers chaque pays. Un clic sur une part du camembert ouvre `/country/:id`.
-* **CountryDetailPage** : lit l'`id` dans l'URL, retrouve le pays, puis affiche le `HeaderComponent` (participations, médailles, athlètes) et la courbe. Si l'`id` n'existe pas, un message d'erreur et un bouton retour s'affichent.
+* **CountryDetailPage** : lit l'`id` dans l'URL, retrouve le pays, puis affiche le `HeaderComponent` (participations, médailles, athlètes) et la courbe. Si l'`id` n'existe pas, l'utilisateur est redirigé vers la page 404.
 
 ### Composants "dumb" (affichage)
 
@@ -75,7 +76,8 @@ Le fichier contient aussi les calculs, sortis de l'affichage : `getTotalMedals`,
 
 * **Chargement** : `Loader` (spinner) tant que `loading` vaut `true`.
 * **Vide** : `StatusMessage` avec « Aucune donnée ».
-* **Erreur / id invalide** : `StatusMessage` avec un message clair et un bouton retour.
+* **Erreur** : `StatusMessage` avec un message clair et un bouton retour.
+* **Id invalide ou adresse inconnue** : redirection vers `NotFoundPage` (404) avec un bouton retour.
 
 ## 6. Préparation à un back-end / API
 

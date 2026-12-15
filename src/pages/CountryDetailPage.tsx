@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import type { Indicator } from '../models/olympics'
 import { useData, getTotalMedals, getTotalAthletes } from '../hooks/useData'
 import { HeaderComponent } from '../components/HeaderComponent'
@@ -19,8 +19,9 @@ export const CountryDetailPage: FC = () => {
   // L'id de l'URL est du texte -> on le transforme en nombre
   const olympic = getOlympicById(Number(id))
 
+  // Pays inexistant -> redirection vers la page 404
   if (!olympic) {
-    return <StatusMessage message="Ce pays n'existe pas." showBackButton />
+    return <Navigate to="/not-found" replace />
   }
   if (olympic.participations.length === 0) {
     return <StatusMessage message="Aucune donnée" showBackButton />
