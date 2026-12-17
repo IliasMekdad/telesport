@@ -1,16 +1,19 @@
-# TéléSport - Jeux Olympiques
+# TéléSport - Historique des Jeux Olympiques
 
-Application React + TypeScript pour visualiser les performances des pays aux Jeux Olympiques.
+Un site en React + TypeScript qui montre les résultats des pays aux Jeux Olympiques.
 
-* **Tableau de bord** (`/`) : nombre de JOs, nombre de pays et camembert des médailles par pays.
-* **Détail d'un pays** (`/country/:id`) : participations, médailles, athlètes et courbe des médailles par année.
+* **La page d'accueil** (`/`) : le nombre de JO, le nombre de pays et un camembert des médailles par pays.
+* **La page d'un pays** (`/country/:id`) : son nombre de participations, ses médailles, ses athlètes et une courbe de ses médailles par année.
+* **La page 404** : si l'adresse ou le pays n'existe pas.
 
-## Prérequis
+## Ce qu'il faut avoir
 
-* Node.js 22 LTS ou plus
-* npm
+* Node.js 22 (LTS) ou plus récent
+* npm (installé avec Node.js)
 
-## Installation
+## Installer le projet
+
+Dans un terminal, à la racine du projet :
 
 ```bash
 npm install
@@ -22,46 +25,46 @@ npm install
 npm run dev
 ```
 
-L'application est disponible sur [http://localhost:5173](http://localhost:5173).
+Ensuite, ouvrir [http://localhost:5173](http://localhost:5173) dans le navigateur.
 
-## Autres commandes
+## Les autres commandes
 
 ```bash
-npx tsc --noEmit   # vérifie les types TypeScript
+npx tsc --noEmit   # vérifie qu'il n'y a pas d'erreur TypeScript
 npm run lint       # vérifie la qualité du code
-npm run build      # crée la version de production
+npm run build      # crée la version finale du site
 ```
 
-## Structure
+## Comment le projet est rangé
 
 ```
 src/
-  ├── models/      -> interfaces TypeScript
-  ├── hooks/       -> hook useData (données + chargement)
-  ├── constants/   -> constantes (couleurs des graphiques)
-  ├── utils/       -> plugin pour écrire les noms autour du camembert
-  ├── components/  -> composants d'affichage réutilisables
-  ├── pages/       -> pages DashboardPage et CountryDetailPage
-  ├── App.tsx      -> routes
-  └── index.css    -> styles
+  ├── models/      -> la description des données (types TypeScript)
+  ├── hooks/       -> le hook useData (les données et le chargement)
+  ├── constants/   -> les couleurs des graphiques
+  ├── utils/       -> le petit plugin pour les noms autour du camembert
+  ├── components/  -> les morceaux d'affichage réutilisables
+  ├── pages/       -> les pages : accueil, page d'un pays, 404
+  ├── App.tsx      -> les routes
+  └── index.css    -> le style
 ```
 
-Le détail de l'architecture est expliqué dans [ARCHITECTURE.md](./ARCHITECTURE.md).
+Tout est expliqué en détail dans [ARCHITECTURE.md](./ARCHITECTURE.md). Mon analyse du code de départ est dans [notes-architecture.md](./notes-architecture.md).
 
-## Décisions
+## Mes choix techniques
 
-* **Données centralisées** dans le hook `useData` : aucun tableau en dur dans les composants. Il suffira de changer ce hook pour brancher une vraie API.
-* **Composants smart / dumb** : les pages récupèrent les données, les composants affichent.
-* **Navigation par identifiant unique** : `/country/:id`.
-* **CSS classique** (Tailwind retiré) et design responsive (ordinateur, tablette, mobile).
-* **TypeScript strict** sans `any`.
+* **Toutes les données passent par le hook `useData`.** Il n'y a aucun tableau de données dans les composants. Pour brancher une vraie API plus tard, il suffira de changer ce hook.
+* **Composants smart / dumb** : les pages vont chercher les données, les composants les affichent.
+* **On retrouve un pays avec son id** : `/country/:id`.
+* **CSS classique** (j'ai enlevé Tailwind) et un site qui s'adapte à l'ordinateur, à la tablette et au téléphone.
+* **TypeScript sans `any`.**
 
-## Stack
+## Les outils utilisés
 
 * React 19, TypeScript, Vite
-* React Router
-* Chart.js (react-chartjs-2)
+* React Router (pour passer d'une page à l'autre)
+* Chart.js avec react-chartjs-2 (pour les graphiques)
 
-## Données
+## Les données
 
-Les données sont simulées (mock) dans `src/hooks/useData.ts`.
+Les données sont des fausses données (mock), écrites dans `src/hooks/useData.ts`.
